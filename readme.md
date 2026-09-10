@@ -1,278 +1,808 @@
-# 🚨 SwarmAI — Multi-Agent Emergency Disaster Command System
+# SwarmAI — Context-Aware Multi-Agent AI for Disaster Resilience
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-SwarmAI%20Dashboard-blue?style=for-the-badge&logo=cloudflare)](https://swarmai-disaster-system.pages.dev/)
-[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com/)
-[![React](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-61DAFB?style=for-the-badge&logo=react)](https://reactjs.org/)
-[![LangGraph](https://img.shields.io/badge/AI%20Orchestrator-LangGraph-FF6F61?style=for-the-badge)](https://langchain-ai.github.io/langgraph/)
+> **Detect Faster • Respond Smarter • Protect Together**
 
-SwarmAI is a state-of-the-art autonomous multi-agent disaster response platform designed to automate, coordinate, and optimize real-time emergency command operations during critical disaster situations (floods, fires, earthquakes, chemical leaks, and tactical emergencies).
+SwarmAI is a context-aware, multi-agent artificial intelligence platform designed to improve disaster detection, verification, coordination and emergency response.
 
----
+The system combines **multimodal disaster validation, geographic context, historical disaster memory, specialized AI agents, emergency resource intelligence, route optimization and real-time communication** into a unified disaster response platform.
 
-## 🏆 FAR AWAY 2026 — ROUND 2 CHALLENGE STATEMENT
+SwarmAI is designed around a simple objective:
 
-**Team:** `sohamshejwal` (`U9L97JW9`)  
-**Challenge #689:** `Delegation: Conflict Check`
-
-> **Challenge Directive:**  
-> Extend the MVP with a capability related to transfer of responsibility between users or roles. Specifically, detect conflicts early and present them before the user commits to an action. The change should fit naturally into the existing MVP and remain independent of any specific hackathon theme.
+**Transform disaster reports into reliable, coordinated and actionable emergency decisions.**
 
 ---
 
-### 💡 What We Did to Resolve It (Technical Solution)
+## PCCOE International Grand Challenge 2026
 
-To address Challenge #689, we engineered a dedicated **Delegation & Conflict Check Engine** integrated seamlessly into the **Admin Command Center** (`DelegationPanel.jsx` & `conflict_checker.py`). 
+### Theme
 
-#### 1. Pre-Commit Conflict Detection Engine (`services/conflict_checker.py`)
-Before an administrator or dispatch officer commits a task delegation, team assignment, vehicle reservation, or shift window, the system intercepts the request and evaluates it against all active operational assignments stored in MongoDB.
+**AI for Climate Change**
 
-#### 2. Multi-Dimensional Conflict Rules
-Our engine evaluates 4 distinct operational conflict vectors:
-- 📅 **Schedule Overlap Conflict**: Calculates exact time window overlaps ($\Delta t$ in hours) across active team schedules. Prevents double-booking response units across simultaneous disaster zones.
-- 🚑 **Resource Allocation Conflict**: Detects overlapping vehicle reservations (e.g. Fire Truck 01 or Ambulance 02 reserved for overlapping time frames across different incidents).
-- 🔁 **Duplicate Assignment Protection**: Identifies identical tasks assigned to the same team on the same incident to eliminate redundant dispatch.
-- ⚡ **Capacity & Workload Warning**: Tracks active assignment counts per team against operational thresholds (e.g. max 3 concurrent deployments) to prevent responder burnout and performance degradation.
+### Focus Area
 
-#### 3. Pre-Commit Interactive Modal & Intelligent Suggestions (`ConflictModal.jsx`)
-- **Real-Time Badge Feedback**: Displays `No Conflict`, `Capacity Warning`, or `Schedule Conflict` badges dynamically as assignment parameters change.
-- **Overlapping Incident Details**: Displays exact conflicting incident IDs, time ranges, and duration of overlap.
-- **Smart Recommendations**: Suggests alternative teams and vehicles of matching roles/types currently free during the requested timeframe.
-- **Flexible Control Flow**: Presents clear options to either **Cancel & Reassign** or **Proceed & Override** (for critical emergency bypass).
+**Disaster Resilience, Public Health & Community Well-being**
 
-#### 4. Audit Log & Real-Time Broadcast
-Once confirmed, delegations are persisted in MongoDB (`assignments_collection`) and broadcasted via WebSockets (`/ws/disaster`) to update all active command center dashboards instantly.
+### Project
+
+**SwarmAI — Context-Aware Multi-Agent AI for Disaster Resilience**
 
 ---
 
----
+# 1. Problem Statement
 
-## 🚀 Core Features
+Climate-induced disasters such as floods, wildfires, earthquakes, landslides and extreme weather events require rapid and coordinated response.
 
-### 🤖 1. Autonomous Multi-Agent Swarm (LangGraph Driven)
-- **Coordinator Agent**: Synthesizes field data, manages workflow state, and delegates tasks across specialized agents.
-- **Emergency Agent**: Analyzes disaster severity (1–10 scale), assesses hazard propagation, and issues evacuation orders.
-- **Medical Agent**: Prioritizes casualty triage, evaluates medical access bottlenecks, and deploys emergency medical units.
-- **Traffic Agent**: Monitors route congestion, identifies road blockages, and calculates optimal emergency vehicle transit routes via OpenRouteService.
-- **Resource Agent**: Tracks unit availability, dispatches fire trucks/ambulances, and balances regional supply allocation.
+However, disaster response systems often face several challenges:
 
-### 🖼️ 2. Image Verification & Vision Pipeline
-- **Groq Vision LLM Integration**: Analyzes user-submitted disaster imagery to verify authenticity, identify hazards, and categorize disaster types.
-- **Geo-Plausibility Check**: Verifies image content against reported incident metadata to filter false or spoofed reports.
-- **Per-Image Verification Log**: Provides itemized validation reports directly in the Admin Command Center.
+* Incoming reports may be incomplete, inaccurate or misleading.
+* Images alone cannot establish whether a reported disaster is genuine.
+* Disaster information is often fragmented across different systems.
+* Emergency teams may lack a unified real-time operational view.
+* Selecting the right emergency infrastructure can be difficult during rapidly evolving incidents.
+* Traffic conditions and road accessibility can delay emergency response.
+* Historical disaster information is often not effectively incorporated into current decisions.
+* Communities may not receive timely emergency notifications.
 
-### 📲 3. Twilio SMS Notification Integration
-- Automated SMS alerts dispatched directly to emergency response commanders and field team leads upon incident confirmation or delegation updates.
+### The Idea
 
-### 🗺️ 4. Interactive Map & Live Topology
-- Built with **MapLibre GL** and **MapTiler**.
-- Features disaster heat zones, hospital overlays, animated ambulance transit vectors, and optimized route geometry.
-- **Directed Inter-Agent Topology Graph**: Displays visual nodes and directed communication links showing message exchange frequencies between swarm agents.
-
-### 📑 5. Admin Command Center & Workflow History
-- Tabbed interface: **Agent Workflow**, **Incident Details**, **Notifications**, and **Delegation Center**.
-- Real-time WebSocket streaming (`/ws/disaster`) for instantaneous workflow events and logs.
+**SwarmAI uses AI to validate disaster reports using image, description and geographic context, then coordinates specialized AI agents to recommend resources, routes and emergency actions in real time.**
 
 ---
 
-## 🛠️ Technology Stack
+# 2. Objectives
 
-| Layer | Technologies |
-| :--- | :--- |
-| **Frontend** | React 19, Vite, Tailwind CSS, Framer Motion, React Icons, MapLibre GL |
-| **Backend** | Python 3.11, FastAPI, WebSockets, Uvicorn, PyMongo |
-| **AI / Swarm** | LangGraph, Groq LLM / Vision API, OpenRouteService API |
-| **Database** | MongoDB Atlas |
-| **External Services** | Twilio SMS API, Cloudinary Image Storage |
+SwarmAI aims to:
+
+1. **Validate disaster reports**
+
+   * Analyze submitted images, descriptions and coordinates.
+   * Detect potentially inconsistent or unreliable reports.
+
+2. **Perform contextual verification**
+
+   * Cross-check visual evidence against geographic and incident context.
+   * Identify geographically implausible disaster reports.
+
+3. **Classify disasters and estimate severity**
+
+   * Identify the type of disaster.
+   * Estimate severity and potential impact.
+
+4. **Use historical disaster memory**
+
+   * Retrieve relevant information from previous incidents.
+   * Provide historical context to the current response workflow.
+
+5. **Coordinate specialized AI agents**
+
+   * Enable Emergency, Traffic, Medical and Resource agents to collaboratively analyze an incident.
+
+6. **Identify relevant emergency infrastructure**
+
+   * Find nearby hospitals, shelters, fire stations and other response facilities according to the disaster context.
+
+7. **Optimize emergency response routes**
+
+   * Consider disaster location and traffic conditions while generating response routes.
+
+8. **Provide real-time situational awareness**
+
+   * Display incident information, agent decisions, resources and routes on a unified map-based dashboard.
+
+9. **Support emergency communication**
+
+   * Provide real-time dashboard updates and prototype SMS notifications.
 
 ---
 
-## 📂 Project Structure
+# 3. Proposed Solution
 
+SwarmAI follows a complete disaster intelligence pipeline:
+
+```text
+User / Citizen Report
+        |
+        v
+Image + Description + Location
+        |
+        v
+Disaster Validation
+        |
+        +---- Image Evidence
+        +---- Description
+        +---- Geographic Context
+        |
+        v
+Disaster Classification
+        |
+        v
+Severity Assessment
+        |
+        v
+Historical Memory Retrieval
+        |
+        v
+Swarm Orchestrator
+        |
+        +-------------------------------+
+        |               |               |
+        v               v               v
+   Emergency        Traffic          Medical
+      Agent           Agent            Agent
+        |               |               |
+        +---------------+---------------+
+                        |
+                        v
+                 Resource Agent
+                        |
+              +---------+---------+
+              |                   |
+              v                   v
+       Resource Selection    Route Optimization
+              |                   |
+              +---------+---------+
+                        |
+                        v
+             Real-Time Command Center
+                        |
+             +----------+----------+
+             |                     |
+             v                     v
+        Intelligent Map       SMS Alerts
+             |
+             v
+      Disaster Memory Storage
 ```
+
+---
+
+# 4. System Workflow
+
+### Step 1 — Disaster Reporting
+
+A user provides:
+
+* Disaster image(s)
+* Incident description
+* Location
+* Geographic coordinates
+
+The system accepts the incident as an initial report rather than immediately treating it as a confirmed disaster.
+
+---
+
+### Step 2 — Context-Aware Validation
+
+SwarmAI evaluates the report using multiple signals:
+
+```text
+Visual Evidence
+      +
+Incident Description
+      +
+Geographic Context
+      =
+Validation Decision
+```
+
+This prevents the system from relying only on image classification.
+
+For example, an image representing a coastal high-tide event should be considered inconsistent if the reported location is geographically incapable of experiencing that phenomenon.
+
+---
+
+### Step 3 — Disaster Classification
+
+Once the evidence passes validation, the system identifies:
+
+* Disaster type
+* Severity
+* Estimated impact
+* Potential emergency requirements
+
+---
+
+### Step 4 — Historical Memory Retrieval
+
+Relevant historical incidents are retrieved from the disaster memory system.
+
+The retrieved information can provide context about:
+
+* Previous incidents
+* Similar disaster types
+* Historical response patterns
+* Location-specific information
+* Previous operational decisions
+
+The current incident is treated separately from historical records to prevent the system from using the current event as its own historical evidence.
+
+---
+
+### Step 5 — Multi-Agent Reasoning
+
+The validated disaster is passed to the SwarmAI orchestration layer.
+
+Specialized agents analyze different dimensions of the incident:
+
+| Agent               | Responsibility                                              |
+| ------------------- | ----------------------------------------------------------- |
+| **Emergency Agent** | Severity, hazard assessment and emergency actions           |
+| **Traffic Agent**   | Traffic conditions, infrastructure and emergency routing    |
+| **Medical Agent**   | Casualty impact, medical requirements and healthcare access |
+| **Resource Agent**  | Resource availability, selection and allocation             |
+
+The agents communicate through the orchestration workflow to produce a coordinated response.
+
+---
+
+# 5. Agentic Architecture
+
+SwarmAI uses a specialized multi-agent architecture instead of relying on a single general-purpose AI response.
+
+```text
+                 Swarm Orchestrator
+                        |
+       +----------------+----------------+
+       |                |                |
+       v                v                v
+   Emergency         Traffic          Medical
+      Agent           Agent            Agent
+       |                |                |
+       +----------------+----------------+
+                        |
+                        v
+                 Resource Agent
+                        |
+                        v
+                 Response Decision
+```
+
+### Emergency Agent
+
+Analyzes:
+
+* Disaster severity
+* Hazard propagation
+* Emergency requirements
+* Evacuation considerations
+
+### Traffic Agent
+
+Analyzes:
+
+* Traffic conditions
+* Disaster-area accessibility
+* Nearby emergency infrastructure
+* Emergency response routes
+
+### Medical Agent
+
+Analyzes:
+
+* Estimated casualties
+* Medical requirements
+* Healthcare accessibility
+* Medical response priorities
+
+### Resource Agent
+
+Analyzes:
+
+* Available emergency units
+* Required resources
+* Resource allocation
+* Operational priorities
+
+---
+
+# 6. Intelligent Map Intelligence
+
+The SwarmAI map is designed to become **disaster-aware rather than simply displaying coordinates**.
+
+The identified disaster determines what infrastructure and response information becomes relevant.
+
+```text
+Disaster Type
+      |
+      v
+Incident Location
+      |
+      v
+Relevant Infrastructure
+      |
+      v
+Resource Selection
+      |
+      v
+Emergency Route
+      |
+      v
+Live Operational Map
+```
+
+Depending on the incident, the system can consider nearby:
+
+* Hospitals
+* Shelters
+* Fire stations
+* Emergency facilities
+* Response resources
+* Disaster-affected zones
+
+The map provides a unified visual representation of the incident and response strategy.
+
+---
+
+# 7. Historical Disaster Memory
+
+SwarmAI incorporates memory into the disaster-response workflow.
+
+```text
+Current Incident
+      |
+      v
+Historical Memory Retrieval
+      |
+      v
+Relevant Previous Incidents
+      |
+      v
+AI Agent Reasoning
+      |
+      v
+Response Decision
+      |
+      v
+Store New Incident
+```
+
+This allows future incidents to benefit from previously stored operational knowledge.
+
+The memory layer can be extended in the future to incorporate:
+
+* Disaster response history
+* Location-specific patterns
+* Weather events
+* Infrastructure information
+* IoT sensor observations
+* Government emergency data
+
+---
+
+# 8. Real-Time Command Center
+
+The SwarmAI dashboard provides a unified operational interface for monitoring the disaster response process.
+
+### Dashboard Components
+
+* Disaster information
+* Incident severity
+* AI agent status
+* Agent reasoning
+* Agent communication
+* Emergency resources
+* Intelligent map
+* Response routes
+* Historical context
+* Real-time workflow updates
+* SMS notification status
+
+Real-time updates are delivered through WebSockets so that changes in the response workflow can be reflected on the dashboard.
+
+---
+
+# 9. Key Innovations
+
+## 9.1 Context-Aware Disaster Validation
+
+Traditional visual classification can identify what an image looks like.
+
+SwarmAI additionally asks:
+
+**Does this disaster make sense in the reported location and context?**
+
+It combines:
+
+**Image + Description + Geography**
+
+to improve report reliability.
+
+---
+
+## 9.2 Multi-Agent Collaborative Response
+
+Instead of asking a single AI system to perform every task, SwarmAI distributes responsibilities among specialized agents.
+
+This enables:
+
+**Specialization → Collaboration → Coordinated Decision**
+
+---
+
+## 9.3 Disaster-Adaptive Resource Intelligence
+
+The system does not treat every disaster identically.
+
+The identified disaster influences:
+
+* Required resources
+* Relevant infrastructure
+* Medical requirements
+* Emergency priorities
+* Routing decisions
+
+---
+
+## 9.4 Location-Aware Emergency Routing
+
+Emergency routing is connected to the disaster context.
+
+The Traffic Agent considers the incident location and traffic conditions to determine an appropriate emergency response path.
+
+---
+
+## 9.5 Historical Memory for Better Decisions
+
+Previous incidents can be retrieved and incorporated into the reasoning process, creating a foundation for increasingly informed disaster response.
+
+---
+
+## 9.6 Unified Disaster Intelligence
+
+Instead of separate systems for:
+
+**Detection → Resources → Traffic → Medical → Communication**
+
+SwarmAI brings these components into a single operational workflow.
+
+---
+
+# 10. Expected Outcomes
+
+SwarmAI is designed to deliver the following outcomes:
+
+### Faster Disaster Verification
+
+Reduce dependence on manual validation of incoming reports.
+
+### Reduced False Responses
+
+Use contextual and geographic consistency checks before treating reports as confirmed incidents.
+
+### Better Situational Awareness
+
+Provide responders with a unified real-time view of the disaster and operational response.
+
+### Intelligent Resource Selection
+
+Identify emergency infrastructure and resources according to the incident context.
+
+### Improved Emergency Coordination
+
+Enable specialized AI agents to collaborate on response decisions.
+
+### More Informed Routing
+
+Support emergency route planning using disaster and traffic information.
+
+### Community Communication
+
+Enable prototype SMS notifications for critical emergency information.
+
+---
+
+# 11. Future Scope
+
+SwarmAI provides a foundation for integrating additional climate and disaster data sources.
+
+### Potential Future Integrations
+
+```text
+IoT Sensors
+     |
+Weather Data
+     |
+Satellite Imagery
+     |
+Drone Intelligence
+     |
+Government Data
+     |
+Historical Disaster Data
+     |
+     v
+       SwarmAI
+     |
+     v
+Predictive Disaster Intelligence
+```
+
+Future development can include:
+
+* Real-time weather feeds
+* IoT-based disaster sensing
+* Satellite imagery analysis
+* Drone-based emergency assessment
+* Predictive disaster-risk models
+* Government emergency infrastructure APIs
+* Community-level early warning systems
+* Climate-risk forecasting
+* Multilingual citizen reporting
+* Large-scale regional deployment
+
+---
+
+# 12. Technology Stack
+
+| Layer                         | Technologies               |
+| ----------------------------- | -------------------------- |
+| **Frontend**                  | React, Vite, Tailwind CSS  |
+| **Map & Visualization**       | MapLibre GL, MapTiler      |
+| **Backend**                   | Python, FastAPI, Uvicorn   |
+| **AI / Vision**               | Groq Vision / LLM          |
+| **Multi-Agent Orchestration** | LangGraph                  |
+| **Database / Memory**         | MongoDB                    |
+| **Knowledge Graph**           | Neo4j                      |
+| **Routing**                   | NetworkX, OpenRouteService |
+| **Real-Time Communication**   | WebSockets                 |
+| **Notifications**             | Twilio SMS                 |
+| **Image Storage**             | Cloudinary                 |
+
+---
+
+# 13. Project Structure
+
+```text
 swarm-ai/
+│
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
-│   │   ├── context/                  # Shared React state
-│   │   ├── hooks/                    # Dashboard and browser integration hooks
-│   │   ├── models/                   # Frontend data models
-│   │   ├── pages/                    # Application pages
-│   │   └── services/                 # Axios, admin, disaster, simulation, WebSocket
-│   ├── public/                       # Static frontend assets
-│   ├── package.json                  # npm scripts and dependencies
-│   ├── vite.config.js                # Vite, React, and Tailwind configuration
-│   └── eslint.config.js              # ESLint configuration
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── models/
+│   │   ├── pages/
+│   │   └── services/
+│   │
+│   ├── public/
+│   ├── package.json
+│   └── vite.config.js
 │
-├── ai-services/                     # FastAPI backend and Python services
+├── ai-services/
 │   ├── agents/
-│   ├── api/                          # HTTP and WebSocket route modules
-│   ├── config/                       # Settings and geographic rules
-│   ├── database/                     # MongoDB client, collections, indexes
-│   ├── logs/                         # Runtime logs
-│   ├── orchestrator/                 # Main and LangGraph orchestrators
-│   ├── scenarios/                    # Reusable disaster scenarios
-│   ├── schemas/                      # Request and response schemas
-│   ├── scripts/                      # Database maintenance scripts
-│   ├── services/                     # AI, validation, routing, simulation, integrations
-│   ├── shared/                       # Context, memory, maps, logging, streams, agents
-│   ├── simulation/                   # Disaster and vehicle simulation support
-│   ├── uploads/                      # Evidence images served at /uploads
-│   ├── websocket/                    # WebSocket support modules
-│   ├── requirements.txt              # Python dependencies
-│   └── test_*.py                     # Backend tests
+│   ├── api/
+│   ├── config/
+│   ├── database/
+│   ├── orchestrator/
+│   ├── scenarios/
+│   ├── schemas/
+│   ├── services/
+│   ├── shared/
+│   ├── websocket/
+│   ├── requirements.txt
+│   └── main.py
+│
 ├── .gitignore
-├── frontend.zip                      # Archived frontend copy
-└── readme.md
+└── README.md
 ```
-
-Local runtime artifacts such as `__pycache__`, `node_modules`, `.venv`, uploaded images, and `.env` files may also appear. They are environment-specific and are ignored or generated during development.
 
 ---
 
-## ⚡ Quick Start Guide
+# 14. Quick Start
 
-### Prerequisites
-- Python 3.10+ (3.11 recommended)
-- Node.js 18+ and npm
-- Reachable MongoDB instance (local or Atlas)
-- Groq API key
-- MapTiler API key for the map view
-- Optional: OpenRouteService, Cloudinary, and Twilio credentials
+## Prerequisites
 
-### 1. Backend Setup
+* Python 3.11+
+* Node.js 18+
+* npm
+* MongoDB
+* Groq API access
+* MapTiler API key
+
+Optional integrations:
+
+* OpenRouteService
+* Twilio
+* Cloudinary
+* Neo4j
+
+---
+
+## Backend Setup
 
 ```powershell
-cd C:\Users\Admin\Desktop\swarm-ai\ai-services
+cd ai-services
 
-# Create and activate virtual environment
 python -m venv .venv
-# On Windows PowerShell:
+
 .\.venv\Scripts\Activate.ps1
 
-# Install dependencies
 pip install -r requirements.txt
-
 ```
 
-Create `ai-services/.env` before starting the server:
+Create an environment file:
 
 ```dotenv
-MONGODB_URI=mongodb://127.0.0.1:27017
+MONGODB_URI=your_mongodb_connection_string
 MONGODB_DATABASE=swarmai
 GROQ_API_KEY=your_groq_api_key
 ORS_API_KEY=your_openrouteservice_key
-CLOUDINARY_CLOUD_NAME=your_cloud_name
-CLOUDINARY_API_KEY=your_cloudinary_key
-CLOUDINARY_API_SECRET=your_cloudinary_secret
-TWILIO_ACCOUNT_SID=your_twilio_sid
-TWILIO_AUTH_TOKEN=your_twilio_token
-TWILIO_PHONE_NUMBER=your_twilio_phone
-ADMIN_PHONE_NUMBER=your_admin_phone
+MAPTILER_KEY=your_maptiler_key
+TWILIO_ACCOUNT_SID=your_twilio_account_sid
+TWILIO_AUTH_TOKEN=your_twilio_auth_token
+TWILIO_PHONE_NUMBER=your_twilio_phone_number
+ADMIN_PHONE_NUMBER=your_admin_phone_number
 ```
 
-`MONGODB_URI` and `GROQ_API_KEY` are required. The other values enable optional features. Never commit `.env` or real credentials.
+Never commit real credentials or `.env` files to GitHub.
 
-Start the FastAPI server:
+Start the backend:
 
 ```powershell
 python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Backend API: `http://127.0.0.1:8000`.
+Backend:
 
-If PowerShell blocks activation, use Command Prompt:
+```text
+http://127.0.0.1:8000
+```
 
-```bat
-cd C:\Users\Admin\Desktop\swarm-ai\ai-services
-.venv\Scripts\activate.bat
-python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
+Swagger:
+
+```text
+http://127.0.0.1:8000/docs
 ```
 
 ---
 
-### 2. Frontend Setup
+# 15. Frontend Setup
 
 ```powershell
-cd C:\Users\Admin\Desktop\swarm-ai\frontend
+cd frontend
 
-# Install dependencies
 npm install
-
 ```
 
-Create `frontend/.env`:
+Create:
+
+```text
+frontend/.env
+```
+
+Example:
 
 ```dotenv
 VITE_BACKEND_URL=http://127.0.0.1:8000
-VITE_MAPTILER_KEY=your_maptiler_api_key
+VITE_MAPTILER_KEY=your_maptiler_key
 ```
 
-Start Vite:
+Start the frontend:
 
 ```powershell
 npm run dev
 ```
 
-Frontend application will normally run at `http://localhost:5173`.
+Frontend:
 
-### 3. Verify localhost connectivity
-
-Open these URLs while both terminals are running:
-
-- API root: `http://127.0.0.1:8000/`
-- Health check: `http://127.0.0.1:8000/health`
-- Swagger UI: `http://127.0.0.1:8000/docs`
-- ReDoc: `http://127.0.0.1:8000/redoc`
-- Frontend: `http://localhost:5173`
-
-The backend already allows `http://localhost:5173` and `http://127.0.0.1:5173` through CORS. The frontend has no Vite proxy; Axios and WebSocket requests connect directly to `VITE_BACKEND_URL`. The live WebSocket URL is `ws://127.0.0.1:8000/ws/disaster`.
-
-If the browser reports a CORS or connection error, confirm both processes are running, confirm the backend URL in `frontend/.env`, and restart Vite after changing that file. Additional browser origins can be added as a comma-separated `ALLOWED_ORIGINS` value in `ai-services/.env`.
+```text
+http://localhost:5173
+```
 
 ---
 
-## 🧪 Verification & Testing
+# 16. Main API Surfaces
 
-### Backend tests
+The current system exposes API surfaces for:
 
-Run the complete backend suite from `ai-services`:
+| Endpoint                 | Purpose                                 |
+| ------------------------ | --------------------------------------- |
+| `/disaster/analyze`      | Disaster report analysis and validation |
+| `/route`                 | Emergency route processing              |
+| `/dashboard/data`        | Dashboard information                   |
+| `/agents/status`         | Agent status                            |
+| `/ws/disaster`           | Real-time disaster workflow updates     |
+| `/uploads/...`           | Evidence image access                   |
+| `/api/incidents/...`     | Incident management                     |
+| `/api/notifications/...` | Notification operations                 |
+| `/api/delegation/...`    | Delegation and assignment operations    |
+
+> Exact routes may evolve as the prototype develops.
+
+---
+
+# 17. Testing
+
+### Backend
 
 ```powershell
-cd C:\Users\Admin\Desktop\swarm-ai\ai-services
+cd ai-services
+
 python -m pytest
 ```
 
-### Running Round 2 End-to-End Conflict Verification
-We provide an automated verification suite testing conflict detection across schedule overlaps, resource reservation collisions, duplicate tasks, and capacity thresholds:
+### Frontend
 
 ```powershell
-cd C:\Users\Admin\Desktop\swarm-ai\ai-services
-python test_round2_e2e.py
-```
+cd frontend
 
-### Frontend checks
-
-```powershell
-cd C:\Users\Admin\Desktop\swarm-ai\frontend
 npm run lint
 npm run build
 ```
 
----
+Testing should cover:
 
-## 🔌 Main API Surfaces
-
-- `/dashboard/data` and `/agents/status` for dashboard and agent state.
-- `/disaster/analyze` for disaster analysis and `/route` for optional routing.
-- `/scenario/...` and `/simulation/start` for scenarios and simulations.
-- `/api/auth/...`, `/api/incidents/...`, and `/api/notifications/...` for admin operations.
-- `/api/delegation/...` and `/api/delegation-teams` for conflict checks and assignments.
-- `/api/incidents/{incident_id}/workflow/...` for workflow events, summaries, and graphs.
-- `/uploads/...` for locally served evidence images.
-- `/ws/disaster` for real-time updates.
-
-The default admin credentials are `admin` / `swarmadmin2026` unless `ADMIN_USERNAME` and `ADMIN_PASSWORD` are set in `ai-services/.env`. Change these values before exposing the backend beyond localhost.
+* Disaster validation
+* Disaster classification
+* Agent execution
+* Agent communication
+* Resource selection
+* Route generation
+* Memory operations
+* API endpoints
+* WebSocket communication
 
 ---
 
-**Built by Team `sohamshejwal` (`U9L97JW9`) for Far Away 2026 Challenge #689.**
+# 18. Why SwarmAI?
+
+Disaster management requires more than simply detecting an emergency.
+
+It requires answering:
+
+**Is the report genuine?**
+
+**What happened?**
+
+**How severe is it?**
+
+**What resources are needed?**
+
+**Which infrastructure should respond?**
+
+**What route should be taken?**
+
+**How should responders coordinate?**
+
+**How should communities be informed?**
+
+SwarmAI connects these decisions into one intelligent workflow.
+
+### From:
+
+**Detection → Fragmented Response**
+
+### To:
+
+**Detection → Validation → Reasoning → Coordination → Action**
+
+---
+
+# 19. Impact
+
+SwarmAI is designed to contribute toward more resilient communities by improving the speed and reliability of disaster intelligence.
+
+Its architecture can support future applications in:
+
+* Flood response
+* Wildfire management
+* Earthquake response
+* Landslide monitoring
+* Extreme weather events
+* Public health emergencies
+* Urban disaster management
+* Climate-induced emergency response
+
+---
+
+# 20. Conclusion
+
+**SwarmAI transforms disaster management from a fragmented and reactive process into a context-aware, collaborative and intelligent response workflow.**
+
+By combining **multimodal validation, historical memory, specialized AI agents, location intelligence, resource selection, emergency routing and real-time communication**, the platform aims to help responders make faster and better-informed decisions.
+
+> **Detect Faster • Respond Smarter • Protect Together**
+
+---
+
+
