@@ -236,4 +236,3 @@ The default admin credentials are `admin` / `swarmadmin2026` unless `ADMIN_USERN
 
 ---
 
-**Built by Team `sohamshejwal` (`U9L97JW9`) for Far Away 2026 Challenge #689.**
