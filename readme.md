@@ -1,50 +1,11 @@
 # 🚨 SwarmAI — Multi-Agent Emergency Disaster Command System
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-SwarmAI%20Dashboard-blue?style=for-the-badge&logo=cloudflare)](https://swarmai-disaster-system.pages.dev/)
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-61DAFB?style=for-the-badge&logo=react)](https://reactjs.org/)
 [![LangGraph](https://img.shields.io/badge/AI%20Orchestrator-LangGraph-FF6F61?style=for-the-badge)](https://langchain-ai.github.io/langgraph/)
 
 SwarmAI is a state-of-the-art autonomous multi-agent disaster response platform designed to automate, coordinate, and optimize real-time emergency command operations during critical disaster situations (floods, fires, earthquakes, chemical leaks, and tactical emergencies).
 
----
-
-## 🏆 FAR AWAY 2026 — ROUND 2 CHALLENGE STATEMENT
-
-**Team:** `sohamshejwal` (`U9L97JW9`)  
-**Challenge #689:** `Delegation: Conflict Check`
-
-> **Challenge Directive:**  
-> Extend the MVP with a capability related to transfer of responsibility between users or roles. Specifically, detect conflicts early and present them before the user commits to an action. The change should fit naturally into the existing MVP and remain independent of any specific hackathon theme.
-
----
-
-### 💡 What We Did to Resolve It (Technical Solution)
-
-To address Challenge #689, we engineered a dedicated **Delegation & Conflict Check Engine** integrated seamlessly into the **Admin Command Center** (`DelegationPanel.jsx` & `conflict_checker.py`). 
-
-#### 1. Pre-Commit Conflict Detection Engine (`services/conflict_checker.py`)
-Before an administrator or dispatch officer commits a task delegation, team assignment, vehicle reservation, or shift window, the system intercepts the request and evaluates it against all active operational assignments stored in MongoDB.
-
-#### 2. Multi-Dimensional Conflict Rules
-Our engine evaluates 4 distinct operational conflict vectors:
-- 📅 **Schedule Overlap Conflict**: Calculates exact time window overlaps ($\Delta t$ in hours) across active team schedules. Prevents double-booking response units across simultaneous disaster zones.
-- 🚑 **Resource Allocation Conflict**: Detects overlapping vehicle reservations (e.g. Fire Truck 01 or Ambulance 02 reserved for overlapping time frames across different incidents).
-- 🔁 **Duplicate Assignment Protection**: Identifies identical tasks assigned to the same team on the same incident to eliminate redundant dispatch.
-- ⚡ **Capacity & Workload Warning**: Tracks active assignment counts per team against operational thresholds (e.g. max 3 concurrent deployments) to prevent responder burnout and performance degradation.
-
-#### 3. Pre-Commit Interactive Modal & Intelligent Suggestions (`ConflictModal.jsx`)
-- **Real-Time Badge Feedback**: Displays `No Conflict`, `Capacity Warning`, or `Schedule Conflict` badges dynamically as assignment parameters change.
-- **Overlapping Incident Details**: Displays exact conflicting incident IDs, time ranges, and duration of overlap.
-- **Smart Recommendations**: Suggests alternative teams and vehicles of matching roles/types currently free during the requested timeframe.
-- **Flexible Control Flow**: Presents clear options to either **Cancel & Reassign** or **Proceed & Override** (for critical emergency bypass).
-
-#### 4. Audit Log & Real-Time Broadcast
-Once confirmed, delegations are persisted in MongoDB (`assignments_collection`) and broadcasted via WebSockets (`/ws/disaster`) to update all active command center dashboards instantly.
-
----
-
----
 
 ## 🚀 Core Features
 
